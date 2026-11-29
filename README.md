@@ -1,111 +1,91 @@
-<h1 align="center">Hey 👋, I'm Shubham Bhatt</h1>
+<a href="https://shubham.club"><img src="assets/banner.svg" alt="Shubham Bhatt: backend & platform engineer" width="100%"/></a>
 
 <p align="center">
-  <b>SDE-2 @ TrulyMadly 💘 &nbsp;•&nbsp; Ex-Founding Engineer @ Dunlin.ai 🚀</b><br/>
-  <i>Backend Systems Engineer • Platform Builder • Scaling Consumer AI</i>
+  <a href="https://shubham.club"><img src="https://img.shields.io/badge/shubham.club-0b1026?style=flat-square&logo=googlechrome&logoColor=f2a65a" /></a>
+  <a href="https://linkedin.com/in/shubham-codes"><img src="https://img.shields.io/badge/LinkedIn-0b1026?style=flat-square&logo=linkedin&logoColor=f2a65a" /></a>
+  <a href="https://twitter.com/ctrl_alt_deploy"><img src="https://img.shields.io/badge/@ctrl__alt__deploy-0b1026?style=flat-square&logo=x&logoColor=f2a65a" /></a>
+  <a href="https://dev.to/bhattji007"><img src="https://img.shields.io/badge/dev.to-0b1026?style=flat-square&logo=devdotto&logoColor=f2a65a" /></a>
+  <a href="mailto:shubhambhattrocks123@gmail.com"><img src="https://img.shields.io/badge/say_hi-0b1026?style=flat-square&logo=gmail&logoColor=f2a65a" /></a>
 </p>
 
-<p align="center">
-  <a href="https://linkedin.com/in/shubham-codes"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://twitter.com/ctrl_alt_deploy"><img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" /></a>
-  <a href="https://dev.to/bhattji007"><img src="https://img.shields.io/badge/dev.to-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white" /></a>
-  <a href="mailto:shubhambhattrocks123@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-</p>
+I'm a backend engineer at **TrulyMadly**. I started on the recommendation engine, then took on AI moderation, and now I also run the platform underneath it. Before this I was the founding engineer at **Dunlin.ai**.
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=bhattji007&style=flat-square&color=blue" alt="profile views"/>
-</p>
+I like the work that only gets noticed when it goes wrong: migrating live databases, rebuilding CI, retiring old services.
 
----
+## 🏔️ Things I've moved without dropping
 
-### 🧠 About Me
+<table>
+<tr>
+<td width="50%" valign="top">
 
-Backend engineer with **3+ years** building high-scale recommendation, moderation, and GenAI systems. I like shipping things that survive real traffic — from fine-tuned LLMs at Dunlin.ai to recommendation pipelines at TrulyMadly, where I ship across **multiple production microservices** and own everything from the API layer down to the Kubernetes clusters they run on.
+**🗄️ Every prod database onto Kubernetes**<br/>
+Postgres, MongoDB, MySQL, ClickHouse, Qdrant and Redis moved onto KubeBlocks while the app kept serving traffic. Exited MongoDB Atlas (200M+ docs). Point-in-time recovery and backups verified every night.
 
-**My journey:**
-- 🔐 Started in Identity & Access Management consulting
-- 🛠️ Backend Engineer Intern (1 year)
-- 🚀 Founding Engineer @ **Dunlin.ai** — built backend, infra, and LLM-powered classification from scratch
-- 💘 Currently **SDE-2 @ TrulyMadly** — owning recommendation, moderation, GenAI pipelines & platform infrastructure
+</td>
+<td width="50%" valign="top">
 
----
+**🤖 LLMs as content moderators**<br/>
+Chat moderation reading ~3k conversations a day (p50 ≈ 1.4 s), Gemini photo checks, and a selfie face-match that replaced DeepFace. Prompts are versioned and evaluated like code.
 
-### 🔭 What I'm Working On
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-- Scaling recommendation and moderation systems at TrulyMadly
-- Self-managed data infrastructure on Kubernetes — KubeBlocks, ArgoCD, Argo Workflows
-- Building autonomous coding agents with Claude Code (TypeScript + Argo Workflows)
-- Exploring Rust for performance-oriented backend work
+**💞 A dating app's recommendation engine**<br/>
+Scoring model with activity decay, preference filters, an A/B-tested Explore tab. The slowest query went from **5.8 s → 30 ms**.
 
-### 🌱 Currently Learning
+</td>
+<td valign="top">
 
-Rust • Distributed systems at scale • LLM agent orchestration • SaaS product thinking
+**🔁 GitOps, CI and the boring-good stuff**<br/>
+35+ services on ArgoCD. CI runners on Kubernetes builds **~2× faster**. Security scanning plus tests as a merge gate in 25 repos. A dozen legacy services retired with no downtime.
 
-### 👯 Open to Collaborate On
+</td>
+</tr>
+</table>
 
-Developer tooling • Infra-heavy SaaS • Backend-first AI integrations • Indian-context NLP (Hindi/Hinglish)
+<details>
+<summary><b>🚨 Favourite incidents</b> (the ones that taught me something)</summary>
+<br/>
 
-### 💬 Ask Me About
+- **Split-brain MySQL** after a surprise cluster auto-upgrade. Rebuilt the replica from a disk snapshot in 35 minutes, then put guardrails on auto-upgrades.
+- **A 26-second vector search** turned out to be an unindexed filter plus a misrouted client. One payload index brought it to 1 ms, and CPU went from 6 cores → 34m.
+- **126k Temporal workflows** waking at 2 AM at the same moment, every night.
+- **1.3 TB of logs** from a syncer reconnecting in a loop. Found it, rotated it, reported it upstream.
 
-Backend architecture • Zero-downtime database migrations • API performance tuning • MongoDB at scale • Startup engineering (0 → 1) • LLM integrations in production
+</details>
 
----
+## 🛠️ After hours
 
-### ⚙️ Tech Stack
+| | |
+|---|---|
+| 🪟 **[beckon](https://github.com/bhattji007/beckon)** | Answer Claude Code from anywhere on your Mac: overlay cards for permission prompts, over any fullscreen app |
+| 🧠 **[claude-session-logger](https://github.com/bhattji007/claude-session-logger)** | Every Claude Code session, summarized and searchable, with a `/recall` skill |
+| 🛕 **[pahari-scroll](https://github.com/bhattji007/pahari-scroll)** | An endless procedural painting of the Jageshwar temple valley, home. [**→ live**](https://jageshwar.shubham.club) |
+| 📰 **[shitty-news](https://github.com/bhattji007/shitty-news)** | Real Indian headlines inside every news-site dark pattern. A ₹0 paywall and 400 cookie vendors |
+| ♟️ **[chess-vision-overlay](https://github.com/bhattji007/chess-vision-overlay)** | Shows legal moves and threats on the board while you learn |
+| 🦀 **[IP-port-sniffer-rust](https://github.com/bhattji007/IP-port-sniffer-rust)** | Multithreaded port scanner, my first serious Rust |
 
-**Languages**
+## ⚙️ Daily drivers
+
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white" />
+  <img src="https://skillicons.dev/icons?i=py,ts,nodejs,rust,swift,fastapi,express&theme=dark" />
 </p>
-
-**Backend & Data**
 <p>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=flat&logo=express&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white" />
-  <img src="https://img.shields.io/badge/ClickHouse-FFCC01?style=flat&logo=clickhouse&logoColor=black" />
-  <img src="https://img.shields.io/badge/BigQuery-669DF6?style=flat&logo=googlecloud&logoColor=white" />
-  <img src="https://img.shields.io/badge/ChromaDB-FF6B6B?style=flat" />
+  <img src="https://skillicons.dev/icons?i=kubernetes,gcp,aws,docker,cloudflare,gitlab,githubactions&theme=dark" />
 </p>
-
-**Infra & Cloud**
 <p>
-  <img src="https://img.shields.io/badge/GCP-4285F4?style=flat&logo=googlecloud&logoColor=white" />
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazonwebservices&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat&logo=kubernetes&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Helm-0F1689?style=flat&logo=helm&logoColor=white" />
-  <img src="https://img.shields.io/badge/Argo_CD-EF7B4D?style=flat&logo=argo&logoColor=white" />
-  <img src="https://img.shields.io/badge/Argo_Workflows-EF7B4D?style=flat&logo=argo&logoColor=white" />
-  <img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=flat&logo=rabbitmq&logoColor=white" />
+  <img src="https://skillicons.dev/icons?i=postgres,mongodb,mysql,redis,rabbitmq,grafana,prometheus,sentry&theme=dark" />
 </p>
 
-**AI / ML**
-<p>
-  <img src="https://img.shields.io/badge/Vertex_AI-4285F4?style=flat&logo=googlecloud&logoColor=white" />
-  <img src="https://img.shields.io/badge/Gemini-8E75B2?style=flat&logo=google&logoColor=white" />
-  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=anthropic&logoColor=white" />
-</p>
+<sub>also: KubeBlocks · ArgoCD · Argo Workflows & Rollouts · Helm · OpenTofu · ClickHouse · Qdrant · Temporal · BigQuery · Vertex AI / Gemini · Trivy · Semgrep · New Relic</sub>
 
-**Observability & CI**
-<p>
-  <img src="https://img.shields.io/badge/New_Relic-008C99?style=flat&logo=newrelic&logoColor=white" />
-  <img src="https://img.shields.io/badge/Sentry-362D59?style=flat&logo=sentry&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitLab_CI-FC6D26?style=flat&logo=gitlab&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white" />
-</p>
+## 💬 Ask me about
 
+Live database migrations · databases on Kubernetes · putting LLMs in production without regret · recommendation systems · incident write-ups · 0 → 1 at a startup
 
-<br clear="both">
-<img src="https://raw.githubusercontent.com/bhattji007/bhattji007/output/snake.svg" alt="Snake animation" />
+<br/>
+<img src="https://raw.githubusercontent.com/bhattji007/bhattji007/output/snake.svg" alt="snake eating my contributions" width="100%"/>
 
-<p align="center">
-  <i>✨ Shipping quietly. Building loudly. ✨</i>
-</p>
-
+<p align="center"><sub>shipping quietly · building loudly · 🌲 from the deodar forests of Kumaon</sub></p>
